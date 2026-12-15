@@ -2,7 +2,10 @@ package com.zjw.sdkdemo.function
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
+import com.blankj.utilcode.util.KeyboardUtils
 import com.blankj.utilcode.util.LogUtils
 import com.zhapp.ble.BleCommonAttributes
 import com.zhapp.ble.ControlBleTools
@@ -150,10 +153,19 @@ class MainActivity : BaseActivity() {
         binding.expandableListView.setAdapter(adapter)
         binding.expandableListView.setOnChildClickListener { _, _, groupPos, childPos, _ ->
             val groupNameId = adapter.getGroup(groupPos)
-            val childNameId = adapter.getChild(groupPos, childPos)
+            val item = adapter.getChild(groupPos, childPos)
+            val childNameId = item.labelRes
             LogUtils.i("OnChildClickListener ${getStringResourceNameById(groupNameId)} - ${getStringResourceNameById(childNameId)}")
             val isConnect = ControlBleTools.getInstance().isConnect
             if (isConnect) {
+                if (item.button != null) {
+                    val intent = Intent(this, Class.forName(item.button.activityName))
+                    intent.putExtra(BaseActivity.EXTRA_LOCATE_TEXT_RES, item.button.labelRes)
+                    if (item.button.activityName.endsWith("MeasureTypeActivity")) {
+                        intent.putExtra(MeasureActivity.DEVICE_TYPE_TAG, 1)
+                    }
+                    startActivity(intent)
+                } else
                 when (groupNameId) {
                     R.string.gr_gather_function ->
                         when (childNameId) {
@@ -223,12 +235,35 @@ class MainActivity : BaseActivity() {
 
         setMyCheckBox(binding.cxConnect, binding.llConnect, binding.ivHelp)
 
-        binding.cxFun.setOnCheckedChangeListener { buttonView, isChecked ->
-            if (isChecked) {
-                binding.expandableListView.visibility = View.VISIBLE
-            } else {
-                binding.expandableListView.visibility = View.GONE
+        fun updateFunEmptyState() {
+            val checked = binding.cxFun.isChecked
+            binding.expandableListView.visibility = if (checked && adapter.groupCount > 0) View.VISIBLE else View.GONE
+            binding.tvFunEmpty.visibility = if (checked && adapter.groupCount == 0) View.VISIBLE else View.GONE
+        }
+
+        binding.etSearchFun.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+            override fun afterTextChanged(s: Editable?) {
+                // 先清掉旧的展开态，避免 hasStableIds 下过滤后位置错落
+                for (i in 0 until adapter.groupCount) {
+                    binding.expandableListView.collapseGroup(i)
+                }
+                adapter.filter(s?.toString().orEmpty())
+                if (s?.toString()?.trim()?.isNotEmpty() == true) {
+                    for (i in 0 until adapter.groupCount) {
+                        binding.expandableListView.expandGroup(i)
+                    }
+                }
+                updateFunEmptyState()
             }
+        })
+
+        binding.cxFun.setOnCheckedChangeListener { _, isChecked ->
+            binding.llSearchFun.visibility = if (isChecked) View.VISIBLE else View.GONE
+            if (!isChecked) KeyboardUtils.hideSoftInput(binding.etSearchFun)
+            updateFunEmptyState()
         }
     }
 

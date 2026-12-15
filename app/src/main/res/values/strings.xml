@@ -314,6 +314,8 @@
     <string name="input_dial_width">Dial width:</string>
     <string name="input_dial_height">Dial height:</string>
     <string name="input_filter">Filter:</string>
+    <string name="search_fun_hint">Search functions</string>
+    <string name="search_no_result">No matching function</string>
     <string name="input_pro">Progress:</string>
     <string name="input_type">Type:</string>
     <string name="input_id">ID:</string>

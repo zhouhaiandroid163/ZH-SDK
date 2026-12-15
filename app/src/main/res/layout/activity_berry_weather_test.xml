@@ -52,7 +52,7 @@
 
                 <androidx.appcompat.widget.AppCompatEditText
                     android:id="@+id/etCurTemp"
-                    style="@style/public_edit_number" />
+                    style="@style/public_edit_str" />
 
             </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -81,7 +81,7 @@
 
                 <androidx.appcompat.widget.AppCompatEditText
                     android:id="@+id/etT006Temp"
-                    style="@style/public_edit_number" />
+                    style="@style/public_edit_str" />
 
             </androidx.appcompat.widget.LinearLayoutCompat>
 

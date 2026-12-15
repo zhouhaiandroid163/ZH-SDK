@@ -315,6 +315,8 @@
     <string name="input_dial_width">表盘宽度:</string>
     <string name="input_dial_height">表盘高度:</string>
     <string name="input_filter">过滤:</string>
+    <string name="search_fun_hint">搜索功能</string>
+    <string name="search_no_result">无匹配功能</string>
     <string name="input_pro">进度:</string>
     <string name="input_type">类型:</string>
     <string name="input_id">ID:</string>

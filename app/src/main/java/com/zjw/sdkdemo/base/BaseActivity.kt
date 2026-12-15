@@ -3,6 +3,7 @@ package com.zjw.sdkdemo.base
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -10,6 +11,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
+import android.widget.TextView
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -37,7 +39,13 @@ import org.json.JSONObject
 @SuppressLint("SetTextI18n")
 open class BaseActivity : AppCompatActivity() {
 
+    companion object {
+        /** 从首页搜索"页内按钮"结果进入时携带的目标按钮文案资源 ID。 */
+        const val EXTRA_LOCATE_TEXT_RES = "extra_locate_text_res"
+    }
+
     private lateinit var tvToolbarTitle: AppCompatTextView
+    private var contentView: View? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -79,6 +87,7 @@ open class BaseActivity : AppCompatActivity() {
      * 标题栏手动加 statusBars.top padding，精确避开状态栏。
      */
     private fun wrapWithToolbar(content: View?): View {
+        contentView = content
         val container = LinearLayoutCompat(this)
         container.orientation = LinearLayoutCompat.VERTICAL
         container.layoutParams = ViewGroup.LayoutParams(
@@ -126,7 +135,52 @@ open class BaseActivity : AppCompatActivity() {
                 )
             )
         }
+        contentView?.post { locateTargetButton() }
         return container
+    }
+
+    /** 把首页搜索命中的页内按钮滚动到可见、展开折叠区并短暂高亮。 */
+    private fun locateTargetButton() {
+        val resId = intent.getIntExtra(EXTRA_LOCATE_TEXT_RES, 0)
+        if (resId == 0) return
+        intent.removeExtra(EXTRA_LOCATE_TEXT_RES)
+        val root = contentView ?: return
+        val target = findViewByText(root, getString(resId)) ?: return
+
+        var view: View? = target
+        while (view != null && view !== root) {
+            val parent = view.parent
+            if (parent is ViewGroup) {
+                if (parent.visibility != View.VISIBLE) parent.visibility = View.VISIBLE
+                // cbTop 是 llBottom 的兄弟节点，勾选它会通过 setMyCheckBox 展开 llBottom
+                for (i in 0 until parent.childCount) {
+                    val sibling = parent.getChildAt(i)
+                    if (sibling === view) break
+                    if (sibling is CheckBox && !sibling.isChecked) sibling.isChecked = true
+                }
+            }
+            view = parent as? View
+        }
+
+        target.post {
+            target.requestRectangleOnScreen(
+                Rect(0, 0, target.width, target.height), true
+            )
+        }
+        val previousBackground = target.background
+        target.setBackgroundColor(Color.parseColor("#88B2EB9E"))
+        target.postDelayed({ target.background = previousBackground }, 1500)
+    }
+
+    private fun findViewByText(view: View, text: String): View? {
+        if (view is TextView && view.text.toString() == text) return view
+        if (view is ViewGroup) {
+            for (i in 0 until view.childCount) {
+                val found = findViewByText(view.getChildAt(i), text)
+                if (found != null) return found
+            }
+        }
+        return null
     }
 
     override fun onTitleChanged(title: CharSequence?, color: Int) {
