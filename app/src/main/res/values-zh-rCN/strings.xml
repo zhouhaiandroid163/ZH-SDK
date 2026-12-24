@@ -60,6 +60,7 @@
     <string name="micro_restart">重启</string>
     <string name="micro_shutdown">关机</string>
     <string name="micro_find_wear">找手环</string>
+    <string name="micro_close_find_wear">关闭找手环</string>
     <string name="micro_take_photo">摇一摇拍照</string>
     <string name="micro_widget_list">直达卡片列表</string>
     <string name="micro_application_list">应用列表</string>

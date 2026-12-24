@@ -32,6 +32,11 @@
                 style="@style/public_button"
                 android:text="@string/micro_find_wear" />
 
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnMicroCloseFindWear"
+                style="@style/public_button"
+                android:text="@string/micro_close_find_wear" />
+
             <include
                 android:id="@+id/layoutTakePhoto"
                 layout="@layout/item_micro_take_photo" />

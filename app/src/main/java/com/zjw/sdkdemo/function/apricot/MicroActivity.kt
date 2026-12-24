@@ -69,6 +69,16 @@ class MicroActivity : BaseActivity() {
             })
         }
 
+        clickCheckConnect(binding.btnMicroCloseFindWear) {
+            addLogI("btnMicroCloseFindWear")
+            addLogI("sendCloseFindWear")
+            ControlBleTools.getInstance().sendCloseFindWear(object : SendCmdStateListener() {
+                override fun onState(state: SendCmdState) {
+                    addLogI("sendCloseFindWear state=$state")
+                }
+            })
+        }
+
         clickCheckConnect(binding.layoutTakePhoto.btnOpen) {
             addLogI("layoutMicroTakePhoto.btnOpen")
             val value = 0

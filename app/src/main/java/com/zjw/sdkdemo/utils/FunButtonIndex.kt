@@ -210,6 +210,7 @@ object FunButtonIndex {
         FunButton(R.string.micro_restart, R.string.ch_micro_function, R.string.gr_gather_function, "com.zjw.sdkdemo.function.apricot.MicroActivity", null),
         FunButton(R.string.micro_shutdown, R.string.ch_micro_function, R.string.gr_gather_function, "com.zjw.sdkdemo.function.apricot.MicroActivity", null),
         FunButton(R.string.micro_find_wear, R.string.ch_micro_function, R.string.gr_gather_function, "com.zjw.sdkdemo.function.apricot.MicroActivity", null),
+        FunButton(R.string.micro_close_find_wear, R.string.ch_micro_function, R.string.gr_gather_function, "com.zjw.sdkdemo.function.apricot.MicroActivity", null),
         FunButton(R.string.btn_clear, R.string.ch_micro_function, R.string.gr_gather_function, "com.zjw.sdkdemo.function.apricot.MicroActivity", null),
         FunButton(R.string.btn_send, R.string.ch_micro_function, R.string.gr_gather_function, "com.zjw.sdkdemo.function.apricot.MicroActivity", null),
         FunButton(R.string.micro_take_photo, R.string.ch_micro_function, R.string.gr_gather_function, "com.zjw.sdkdemo.function.apricot.MicroActivity", null),

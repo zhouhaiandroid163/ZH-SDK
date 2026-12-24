@@ -60,6 +60,7 @@
     <string name="micro_restart">Restart</string>
     <string name="micro_shutdown">Shutdown</string>
     <string name="micro_find_wear">Find Bracelet</string>
+    <string name="micro_close_find_wear">Close Find Bracelet</string>
     <string name="micro_take_photo">Shake to take a photo </string>
     <string name="micro_widget_list">Direct Card List</string>
     <string name="micro_application_list">App List</string>
